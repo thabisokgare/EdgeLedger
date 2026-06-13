@@ -94,7 +94,7 @@ export default function SignupPage() {
   };
 
   return (
-    <>
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm">
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
           Create your account
@@ -184,7 +184,5 @@ export default function SignupPage() {
         </Link>
       </div>
     
-    </>
-    );
-    };
+    </div>
     
