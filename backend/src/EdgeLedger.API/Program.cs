@@ -1,5 +1,9 @@
+using EdgeLedger.API.Controllers;
 using EdgeLedger.API.Middlewares;
+using EdgeLedger.Domain.Interfaces;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +11,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+// Application
+builder.Services.AddScoped<ISignupService, SignupService>();
+
+// Infrastructure
+builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+// Database
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
