@@ -1,0 +1,39 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+.vs/
+.vscode/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet
+.nuget/
+*.nupkg
+*.snupkg
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Rider
+.idea/
+*.sln.iml
+
+# Environment
+.env
+.env.local
+appsettings.Development.json
